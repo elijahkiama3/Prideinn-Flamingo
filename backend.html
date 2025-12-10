@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Guest Complaint Summary - PrideInn Flamingo Beach Resort</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(180deg,#f6fbff 0%, #f3f7fb 100%);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: #0b1b2b;
+      margin: 0;
+      padding: 0;
+    }
+    .container-lg {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(10,30,60,0.10);
+      padding: 32px 24px;
+    }
+    .summary-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #005b8c;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .summary-card {
+      background: #f4f7fb;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 18px rgba(0,91,140,0.08);
+      margin-bottom: 24px;
+    }
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .summary-list li {
+      margin-bottom: 12px;
+      font-size: 1.08rem;
+      color: #004b78;
+      background: #eaf3fa;
+      border-radius: 8px;
+      padding: 10px 16px;
+      box-shadow: 0 2px 8px rgba(0,91,140,0.04);
+    }
+    .features-row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+    .feature-btn {
+      background: #005b8c;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 4px 16px rgba(0,91,140,0.10);
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .feature-btn:hover {
+      background: #004b78;
+    }
+    .search-box {
+      border-radius: 8px;
+      border: 1px solid #b3d1e6;
+      padding: 8px 14px;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      width: 100%;
+      max-width: 320px;
+      box-shadow: 0 2px 8px rgba(0,91,140,0.04);
+    }
+    @media (max-width: 600px) {
+      .container-lg { padding: 12px 4px; }
+      .summary-title { font-size: 1.3rem; }
+      .features-row { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container-lg">
+    <div class="summary-title">Guest Complaint Summary</div>
+    <div class="features-row">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search by keyword...">
+      <button class="feature-btn" id="exportBtn">Export to CSV</button>
+      <button class="feature-btn" id="clearBtn">Clear Summary</button>
+      <button class="feature-btn" id="clearAllBtn">Clear All Complaints</button>
+    </div>
+    <div class="summary-card">
+      <ul class="summary-list" id="summaryList">
+        <!-- Summary items will be injected here -->
+      </ul>
+    </div>
+    <div id="noDataMsg" style="display:none; text-align:center; color:#b00; font-weight:700;">No data received. Please submit the form from home page.</div>
+    <div id="dropdownStats" class="mb-4"></div>
+  </div>
+  <form method="get" action="backend.html">
+    <!-- input fields with name attributes -->
+  </form>
+  <script>
+    // Helper: Parse query string
+    function getQueryParams() {
+      const params = {};
+      const query = window.location.search.substring(1);
+      query.split("&").forEach(function(part) {
+        if (!part) return;
+        let [key, value] = part.split("=");
+        key = decodeURIComponent(key || "");
+        value = decodeURIComponent(value || "");
+        params[key] = value;
+      });
+      return params;
+    }
+
+    // Map field names to readable labels
+    const fieldLabels = {
+      guestName: "Guest Name",
+      roomNumber: "Room Number",
+      location: "Location",
+      department: "Department",
+      roomComplaint: "Room Complaint",
+      staffComplaint: "Staff/Service Issue",
+      foodComplaint: "Food Quality Issue",
+      outletComplaint: "Bar/Outlet Issue",
+      comments: "Additional Comments"
+    };
+
+    // Store complaint in localStorage
+    function storeComplaint(params) {
+      if (!params.guestName) return; // Only store if guestName exists
+      let complaints = JSON.parse(localStorage.getItem('complaints') || '[]');
+      complaints.push(params);
+      localStorage.setItem('complaints', JSON.stringify(complaints));
+    }
+
+    // Render all stored complaints
+    function renderAllComplaints() {
+      const list = document.getElementById('summaryList');
+      list.innerHTML = '';
+      let complaints = JSON.parse(localStorage.getItem('complaints') || '[]');
+      if (complaints.length === 0) {
+        document.getElementById('noDataMsg').style.display = 'block';
+        document.getElementById('dropdownStats').innerHTML = '';
+        return;
+      }
+      document.getElementById('noDataMsg').style.display = 'none';
+      complaints.forEach((params, idx) => {
+        const card = document.createElement('li');
+        card.innerHTML = `<strong>Complaint #${idx + 1}</strong><br>` +
+          Object.keys(fieldLabels).map(key =>
+            params[key] ? `${fieldLabels[key]}: ${params[key]}` : ''
+          ).filter(Boolean).join('<br>');
+        list.appendChild(card);
+      });
+      renderDropdownStats();
+    }
+
+    // Dropdown fields to count
+    const dropdownFields = [
+      { key: 'department', label: 'Department' },
+      { key: 'roomComplaint', label: 'Room Complaint' },
+      { key: 'staffComplaint', label: 'Staff/Service Issue' },
+      { key: 'foodComplaint', label: 'Food Quality Issue' },
+      { key: 'outletComplaint', label: 'Bar/Outlet Issue' }
+    ];
+
+    // Calculate and render dropdown selection stats
+    function renderDropdownStats() {
+      let complaints = JSON.parse(localStorage.getItem('complaints') || '[]');
+      if (complaints.length === 0) {
+        document.getElementById('dropdownStats').innerHTML = '';
+        return;
+      }
+      let html = '<h5>Dropdown Selection Counts</h5><div class="row">';
+      dropdownFields.forEach(field => {
+        // Count occurrences for each option
+        const counts = {};
+        complaints.forEach(c => {
+          const val = c[field.key];
+          if (val) counts[val] = (counts[val] || 0) + 1;
+        });
+        html += `<div class="col-md-4 mb-3"><strong>${field.label}</strong><ul style="padding-left:18px;">`;
+        Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([option, count]) => {
+          html += `<li>${option}: <span style="color:#005b8c;font-weight:700">${count}</span></li>`;
+        });
+        html += '</ul></div>';
+      });
+      html += '</div>';
+      document.getElementById('dropdownStats').innerHTML = html;
+    }
+
+    // Search/filter feature
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const val = this.value.toLowerCase();
+      document.querySelectorAll('.summary-list li').forEach(li => {
+        li.style.display = li.textContent.toLowerCase().includes(val) ? '' : 'none';
+      });
+    });
+
+    // Export to CSV feature
+    document.getElementById('exportBtn').addEventListener('click', function() {
+      let complaints = JSON.parse(localStorage.getItem('complaints') || '[]');
+      if (complaints.length === 0) return alert('No data to export!');
+      const rows = complaints.map(params =>
+        Object.keys(fieldLabels).map(key => params[key] || '').join(',')
+      );
+      const header = Object.values(fieldLabels).join(',');
+      const csv = [header, ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'complaints.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Clear summary feature (only clears display, not storage)
+    document.getElementById('clearBtn').addEventListener('click', function() {
+      document.getElementById('summaryList').innerHTML = '';
+      document.getElementById('noDataMsg').style.display = 'block';
+      document.getElementById('searchInput').value = '';
+    });
+
+    // Clear all complaints from localStorage
+    document.getElementById('clearAllBtn').addEventListener('click', function() {
+      if (confirm('Are you sure you want to delete all complaints?')) {
+        localStorage.removeItem('complaints');
+        renderAllComplaints();
+      }
+    });
+
+    // On load: store new complaint if present, then render all
+    const params = getQueryParams();
+    if (Object.keys(params).length > 0 && params.guestName) {
+      storeComplaint(params);
+      // Remove query params from URL for cleaner reloads
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    renderAllComplaints();
+  </script>
+</body>
+</html>

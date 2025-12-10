@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrideInn Flamingo Beach Resort & Spa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poor+Richard&family=Segoe+UI:wght@700&family=Sylfaen&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            color: #f4c542;
+        }
+
+        header {
+            position: relative;
+            height: 100vh;
+            background-image: url('reception1.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .logo-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255,255,255,0.8);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            padding: 5px 10px;
+        }
+
+        .logo {
+            width: 120px;
+            display: block;
+        }
+
+        .language-buttons {
+            position: absolute;
+            top: 120px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .language-button {
+            background: linear-gradient(90deg, #f4c542 60%, #ffe082 100%);
+            color: #001f3f;
+            border: none;
+            padding: 10px 24px;
+            margin: 0;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .language-button:hover {
+            background: #b59025;
+            transform: translateY(-2px) scale(1.04);
+        }
+
+        .centered-text {
+            text-align: center;
+            background: rgba(255,255,255,0.7);
+            padding: 32px 24px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+            backdrop-filter: blur(2px);
+        }
+
+        .title1 {
+            font-size: 3rem;
+            color: #001f3f;
+            font-weight: bold;
+            font-family: 'Sylfaen', serif;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .title2 {
+            font-size: 2rem;
+            color: #f4c542;
+            font-weight: bold;
+            font-family: 'Segoe Print', cursive;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .checkin-checkout {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.8);
+            color: #f4c542;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 12px 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            letter-spacing: 1px;
+            border-radius: 12px;
+        }
+
+        .content-block {
+            width: 100vw;
+            min-height: 320px;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 48px 0;
+            box-sizing: border-box;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+        }
+
+        .block-title {
+            font-family: 'Poor Richard', serif;
+            font-size: 2.5rem;
+            color: #001f3f;
+            text-align: center;
+            background: #e6eaf3;
+            padding: 16px 0;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            width: 100vw;
+            letter-spacing: 2px;
+        }
+
+        .block-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .block-text {
+            flex: 1;
+            color: #001f3f;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1.15rem;
+            background: rgba(255,255,255,0.85);
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            line-height: 1.7;
+        }
+
+        .block-image {
+            flex: 1;
+            width: 100%;
+            max-width: 700px;
+            height: 350px;
+            object-fit: cover;
+            background: #fff;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+            transition: transform 0.3s;
+        }
+
+        .block-image:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 32px 0;
+            width: 100vw;
+        }
+
+        .gallery img {
+            width: 220px;
+            height: 150px;
+            object-fit: cover;
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.06);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+        }
+
+        footer {
+            background-color: #001f3f;
+            color: white;
+            text-align: center;
+            padding: 24px;
+            margin-top: 40px;
+            box-shadow: 0 -2px 16px rgba(0,0,0,0.08);
+            width: 100vw;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 900px) {
+            .block-content {
+                flex-direction: column;
+                gap: 24px;
+            }
+            .block-image, .block-text {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+        @media (max-width: 600px) {
+            .centered-text {
+                padding: 16px 4px;
+            }
+            .block-content {
+                padding: 16px 2px;
+            }
+            .gallery img {
+                width: 100%;
+                height: 120px;
+            }
+            .checkin-checkout {
+                font-size: 1rem;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo-container">
+            <img src="Logo.png" alt="PrideInn Logo" class="logo"> 
+        </div>
+        <nav style="position:absolute; top:30px; left:50%; transform:translateX(-50%); display:flex; gap:32px; z-index:2;">
+            <a href="site2.html" style="font-family:'Perpetua', serif; color:#fff; text-decoration:none; font-size:1.2rem; font-weight:700; letter-spacing:1px; transition:color 0.2s;">HEIM</a>
+            <a href="outlet.html" style="font-family:'Perpetua', serif; color:#fff; text-decoration:none; font-size:1.2rem; font-weight:700; letter-spacing:1px; transition:color 0.2s;">ENTDECKEN</a>
+            <a href="ai.html" style="font-family:'Perpetua', serif; color:#fff; text-decoration:none; font-size:1.2rem; font-weight:700; letter-spacing:1px; transition:color 0.2s;">ALLES INKLUSIVE</a>
+        </nav>
+        <div class="language-buttons">
+            <a href="ai.html" class="language-button">ENGLISH</a>
+            <a href="aifrench.html" class="language-button">FRANÇAIS</a>
+            <a href="aigerman.html" class="language-button">DEUTSCH</a>
+        </div>
+    </div>
+    <div class="centered-text">
+        <h1 class="title1">Alles inklusive</h1>
+        <h2 class="title2">Paketinformationen</h2>
+    </div>
+    <div class="checkin-checkout">
+        Check-in: 14:00 Uhr. Check-out: 10:00 Uhr.
+    </div>
+</header>
+
+<div class="content-block">
+    <div class="block-content">
+        <div class="block-text">
+            <h1 style="font-family:'Poor Richard',serif; color:#f4c542; font-size:2.5rem; margin-top:0;">Feel The PrideInn Touch</h1>
+            <p style="margin:0; font-size:1.2rem;">
+                Willkommen im PrideInn Flamingo Beach Resort & Spa. Wir möchten Ihnen einen herzlichen Empfang bereiten; Unser Resort ist ein traditionsreiches Hotel, das Ihnen ein globales Gefühl mit kenianischer Seele vermittelt - Ihr Komfort und Ihre Zufriedenheit haben für uns oberste Priorität.
+            </p>
+        </div>
+        <img src="pool.jpeg" alt="Room photo" class="block-image">
+    </div>
+</div>
+
+<div class="content-block">
+    <div class="block-title" style="background:#001f3f; color:#e6eaf3; font-size:2.7rem; font-weight:bold;">MAHLZEITEN</div>
+    <div class="block-content">
+        <div class="block-text">
+            <h2>Vollständiges Frühstück</h2>
+            <p>Das Frühstücksbuffet wird täglich im historischen Palm Restaurant von 07:00 Uhr bis 10:00 Uhr serviert.
+Es umfasst eine Auswahl an frischen Säften, Joghurt, Müsli/Zerealien, Gebäck und Obst.
+Zusätzlich bieten wir eine Vielzahl an warmen Gerichten an, darunter amerikanische, vollwertige, indische und authentische Swahili-Speisen. Aktive (Live-Koch-)Stationen stehen ebenfalls zur Verfügung.
+Am Abreisetag ist das Frühstück inbegriffen. Jede weitere Mahlzeit oder jedes Getränk, das danach konsumiert wird, ist kostenpflichtig.
+</p>
+        </div>
+        <img src="food.gif" alt="Breakfast Image" class="block-image">
+    </div>
+    <div class="block-content">
+        <img src="food9.jpeg" alt="Lunch Image" class="block-image">
+        <div class="block-text">
+            <h2>Mittagessen</h2>
+            <p>Das Mittagsbuffet wird täglich im historischen Palm Restaurant von 12:30 Uhr bis 14:30 Uhr serviert.
+Es umfasst eine köstliche, wechselnde Auswahl: Suppen, frische Gartensalate, eine Vielfalt an warmen Gerichten mit vollwertigen Optionen sowie lokalen und internationalen Speisen, aktive Grill- und Pasta-Stationen, eine Früchte-Schnitzstation (Carvery) und eine Auswahl an verschiedenen Desserts.</p>
+        </div>
+    </div>
+    <div class="block-content">
+        <div class="block-text">
+            <h2>Abendessen</h2>
+            <p>Das Abendbuffet wird täglich im historischen Palm Restaurant von 19:00 Uhr bis 22:00 Uhr serviert.
+Um das Erlebnis zu bereichern, bieten wir abwechselnde Themen-Dinner-Menüs an, die verschiedene Geschmackserlebnisse aus aller Welt bieten.
+Unser Abendbuffet ist sehr umfangreich und reicht von vollwertigen Optionen über traditionelle Gerichte bis hin zu vegetarischen und nicht-vegetarischen Speisen. Aktive Grill- und Pasta-Stationen sind ebenfalls inbegriffen.</p>
+        </div>
+        <img src="food1.jpeg" alt="Dinner Image" class="block-image">
+    </div>
+    <div class="block-content">
+        <div class="block-text">
+            <h2>Imbiss</h2>
+            <p>Im Blue Lagoon Restaurant servieren wir Ihnen den ganzen Tag über Snacks von 11:00 Uhr bis 16:00 Uhr. Abends werden von 16:00 Uhr bis 17:30 Uhr heiße Getränke mit verschiedenen Snacks angeboten.</p>
+        </div>
+        <img src="food1.jpeg" alt="Snacks Image" class="block-image">
+    </div>
+</div>
+
+<div class="content-block">
+       <div class="block-title" style="background:#001f3f; color:#e6eaf3; font-size:2.7rem; font-weight:bold;">ISTANBUL BEACH CAVE RESTAURANT (ist nicht Teil des KI-Pakets)</div>
+    <div class="gallery">
+        <img src="food.gif" alt="Istanbul Restaurant Image 1" onclick="openImage(this.src)">
+        <img src="food1.jpeg" alt="Istanbul Restaurant Image 2" onclick="openImage(this.src)">
+        <img src="food 1.webp" alt="Istanbul Restaurant Image 3" onclick="openImage(this.src)">
+    </div>
+    <div class="block-content">
+        <div class="block-text" style="width:100%; color:#001f3f; font-size:1.2rem;">
+            <p>
+                Sie können in unserem besonderen türkischen Restaurant Istanbul Beach Cave einen Tisch reservieren. Rufen Sie dazu bitte die Nummer  <strong>0110121487</strong> oder die Rezeption unter <strong>1010</strong> an.<br>
+                Abgesehen von der türkischen Küche umfasst unser À-la-carte-Menü auch Swahili- und kontinentale Gerichte.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="content-block" style="background:#e6eaf3;">
+    <div class="block-title" style="background:#001f3f; color:#e6eaf3; font-size:2.7rem; font-weight:bold;">GETRÄNKE</div>
+</div>
+
+<div class="content-block" style="background: none; box-shadow: none; padding:0;">
+    <img src="bar v.gif" alt="Bar" style="width:100%; max-width:1600px; height:350px; object-fit:cover; background:#fff; box-shadow:0 4px 24px rgba(0,0,0,0.10); margin-bottom:0; display:block; margin:auto;">
+    <div class="block-content">
+        <div class="block-text" style="margin-top:-40px; background:rgba(255,255,255,0.85); color:#001f3f; font-size:1.2rem; max-width:90%; margin:auto;">
+            <p>
+                All-Inclusive-Bar-Service
+Die All-Inclusive-Barleistungen sind täglich von 11:00 Uhr bis 23:00 Uhr verfügbar.<br>
+                Bitte beachten Sie, dass wir die Koi Bar, Cascade Bar und Blue Lagoon Bar haben, die alle Inklusive Getränke servieren. Jeglicher Getränkekonsum an unserer Pavilion Bar an der Meeresklippe wird als Zusatzkosten berechnet.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="content-block">
+    <div class="block-content">
+        <img src="Cocktail.jpeg" alt="Drinks" class="block-image" style="max-width:40%;">
+        <div class="block-text" style="color:#001f3f; font-size:1.15rem;">
+            <p>
+                <strong>All Inclusive Getränke beinhalten:</strong><br>
+                &bull; Verschiedene Limonaden, serviert im Glas.<br>
+                &bull; Eine Auswahl an verfügbaren frischen Säften im Glas.<br>
+                &bull; Lokales stilles Wasser und Sodawasser.<br>
+                &bull; Biere – Tusker vom Fass, Balozi und Pilsner im Glas.<br>
+                &bull; Hausweine im Glas<br>
+                &bull; Auswahl an nicht-premium Spirituosen.<br>
+                &bull; Verschiedene klassische All-Inclusive-Cocktails und Mocktails.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="content-block" style="background:#001f3f; color:#f4c542; font-family:'Poor Richard',serif; font-size:1.2rem; text-align:center;">
+    <p style="margin:0; padding:24px; font-size:1.7rem;">
+        All-Inclusive-Getränke werden in allen Restaurants und Bars serviert, mit Ausnahme der Pavilion Bar und der Istanbul Bar.<br>
+        <span style="font-size:1.2rem; color:#fff;">Hinweis: Das Paket ist nicht übertragbar und bitte unterschreiben Sie alle Ihre Rechnungen zu Kontrollzwecken.</span>
+    </p>
+</div>
+
+<div class="content-block">
+    <div class="block-title" style="background:#001f3f; color:#e6eaf3; font-size:2.7rem; font-weight:bold;">UNTERHALTUNG</div>
+    <img src="staff.jpeg" alt="Entertainment Staff" style="width: 100%; max-width:1600px; height:350px; object-fit:cover; box-shadow: 0 2px 12px rgba(0,0,0,0.08); display:block; margin:auto;">
+    <div class="block-content">
+        <div class="block-text" style="background-color: rgba(255,255,255,0.95); color: #001f3f; font-size:1.2rem;">
+            Animationsteam Nehmen Sie an unseren unterhaltsamen und interaktiven Animationsaktivitäten teil. Das Tagesprogramm finden Sie auf der ausgewiesenen Hotel-Informationstafel in der Nähe des Palm Restaurants.
+Abendunterhaltung Erleben Sie actionreiche Abende mit wechselnden Programmen wie Animationsshows, Akrobatikshows, traditionellen Tänzen, Quizabenden, Karaoke, Spieleabenden oder Live-Bands
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="content">
+        <div class="content-text">
+            <div class="content-block">
+    <div class="block-title">Sport & Aktivitäten</div>
+    <div class="block-content">
+        <div class="block-text">
+            <p><strong><li>Wasserball </li>
+<li>Beach-Volleyball </li>
+<li>Strandfußball </li>
+<li>Wasser-Volleyball </li>
+<li>Wasser-Basketball </li>
+<li>Tauziehen</li>
+<li>Aqua-Zumba </li>
+<li>Aqua-Aerobic </li>
+<li>Dart </li>
+<li>Brettspiele </li>
+<li>Tischtennis </li></strong>
+</p>
+        </div>
+        <img src="game5.jpeg" alt="Sports Image" class="block-image">
+    </div>
+</div>
+
+<div class="content-block">
+    <div class="block-title">Naturtherapie</div>
+    <div class="block-content" style="flex-direction: row;">
+        <img src="nature3.png" alt="Nature Therapy Image" class="block-image">
+        <div class="block-text">
+            <p><strong><li>Naturpfade Wanderung.</li>
+            Zeit: Morgenstunden: 0800 Uhr-0900 Uhr<br>
+            Abendstunden: 1700 Uhr-1800 Uhr<br>
+            <li>Stranddehnung, Strandspaziergang/Joggen, Fischfütterung.</li>
+            Zeit: Morgenstunden: 1100 Uhr-1200 Uhr<br>
+            Abendstunden: 1600 Uhr-1700 Uhr<br>
+            Fahrradtouren, Kaninchen streicheln.</strong></p>
+        </div>
+    </div>
+</div>
+
+<div class="content-block">
+    <div class="block-title">Kinderclub</div>
+    <div class="block-content">
+        <div class="block-text">
+            <p>Offen für Kinder im Alter von 5 bis 12 Jahren
+Es werden eine Vielzahl von lehrreichen und unterhaltsamen Aktivitäten angeboten.</br>
+Öffnungszeiten: Täglich von 10:00 bis 21:00 Uhr</p>
+        </div>
+        <img src="KIDS2.png" alt="Kids Club Image" class="block-image">
+    </div>
+</div>
+
+<div class="content-block">
+    <div class="block-title" style="background:#001f3f; color:#e6eaf3; font-size:2.7rem; font-weight:bold;">Wassersport</div>
+    <div class="block-content">
+        <div class="block-text" style="font-size:1.15rem;">
+            <p>
+                Das Hotel bietet eine Vielzahl von Wassersportarten
+Dazu gehören Jetski, Windsurfen, Yachtfahrten, Tretboot, Creek-Touren, Tubing, Angelcharter, Schnorcheln und Schildkrötenbeobachtung – gegen Aufpreis.
+Bitte reservieren Sie an der Rezeption.</br>
+Nicht-motorisierte Wassersportarten wie Kajakfahren, Tretboot und Stand-Up-Paddleboard sind für alle Hausgäste kostenlos.
+            </p>
+        </div>
+        <div class="gallery">
+            <img src="watersort6.jpeg" alt="Water Sport 1" onclick="openImage(this.src)">
+            <img src="watersport5.jpeg" alt="Water Sport 2" onclick="openImage(this.src)">
+            <img src="watersport7.jpeg" alt="Water Sport 3" onclick="openImage(this.src)">
+        </div>
+    </div>
+</div>
+
+<div class="content-block">
+    <h2 class="block-title" style="background:#001f3f; color:#e6eaf3; font-size:2rem; font-weight:bold;">Leistungen und Services, die nicht im All-Inclusive-Paket enthalten sind:</h2>
+    <img src="spa1.webp" alt="Not Included" style="width:100%; max-width:1600px; height:350px; object-fit:cover; background:#fff; box-shadow:0 4px 24px rgba(0,0,0,0.10); margin-bottom:32px; display:block; margin:auto;">
+    <div class="block-content">
+        <div class="block-text" style="font-size:1.15rem;">
+            <ul style="color:#001f3f; font-size:1.15rem; line-height:2;">
+                <li>Spa-Behandlungen</li>
+                <li>Zigaretten &amp; Zigarren</li>
+                <li>Importierte Spirituosen</li>
+                <li>Abgefüllte Biere wie Tusker Lager, Tusker Malt, Tusker Lite, White Cap, Guinness und Cider</li>
+                <li>Roomservice-Menü und anfallende Gebühren</li>
+                <li>Weine in Flaschen, die nicht unter Hausweine aufgeführt sind.</li>
+                <li>Wäscheservice</li>
+                <li>Business-Center-Service</li>
+                <li>Taxi-Service, Touren und Ausflüge</li>
+                <li>Milchshakes und Eiscreme</li>
+                <li>Spezialitätenkaffee und -tees</li>
+                <li>Das Babysitten</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+<footer style="background: linear-gradient(135deg, #001f3f 0%, #003366 100%); color: #f4c542; text-align: center; padding: 32px 16px; font-size: 1.2rem; letter-spacing: 1px; margin-top: 40px; box-shadow: 0 -2px 16px rgba(0,0,0,0.08); width: 100vw;">
+    <div style="margin-bottom: 12px; font-family: 'Segoe UI', sans-serif;">
+        Für Unterstützung wenden Sie sich bitte an die Rezeption
+    </div>
+    <div style="margin-bottom: 8px;">
+        <strong>Telefon (Zimmer):</strong> 1000
+    </div>
+    <div style="margin-bottom: 8px;">
+        <strong>Mobil:</strong> +254 709 837 000
+    </div>
+    <div>
+        <strong>E-Mail:</strong> <a href="mailto:reservations@flamingobeach.co.ke" style="color:#ffe082; text-decoration:underline;">reservations@flamingobeach.co.ke</a>
+    </div>
+</footer>
+
+<script>
+function openImage(src) {
+    let modal = document.createElement('div');
+    modal.style.position = 'fixed';
+    modal.style.top = 0;
+    modal.style.left = 0;
+    modal.style.width = '100vw';
+    modal.style.height = '100vh';
+    modal.style.background = 'rgba(0,0,0,0.8)';
+    modal.style.display = 'flex';
+    modal.style.alignItems = 'center';
+    modal.style.justifyContent = 'center';
+    modal.style.zIndex = 9999;
+    modal.style.cursor = 'pointer';
+    modal.onclick = () => document.body.removeChild(modal);
+
+    let img = document.createElement('img');
+    img.src = src;
+    img.style.maxWidth = '90vw';
+    img.style.maxHeight = '90vh';
+    img.style.boxShadow = '0 8px 32px rgba(0,0,0,0.25)';
+    modal.appendChild(img);
+
+    document.body.appendChild(modal);
+}
+</script>
+</body>
+</html>
